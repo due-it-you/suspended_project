@@ -15,6 +15,11 @@ class LogsController < ApplicationController
     uid = result["sub"]
 
     current_user = User.find_by(line_user_id: uid)
+
+    if current_user.logs.exists?(created_at: Date.today.all_day)
+      return render json: { status: "error", message: "既に本日の記録は済んでいます。" }
+    end
+
     log = current_user.logs.new(mood_score: mood_score)
     if log.save
       render json: { status: "success", message: "記録の保存に成功しました！" }
