@@ -31,6 +31,19 @@ class LogsController < ApplicationController
     end
   end
 
+  def chart_data
+    # IDトークンの検証 / UIDの取得
+    id_token = log_params[:id_token]
+    channel_id = ENV["LINE_LIFF_CHANNEL_ID"]
+    res = Net::HTTP.post_form(URI.parse("https://api.line.me/oauth2/v2.1/verify"), { "id_token" => id_token, "client_id" => channel_id })
+    result = JSON.parse(res.body)
+    uid = result["sub"]
+
+    current_user = User.find_by(line_user_id: uid)
+    mood_series = current_user.logs.order(:created_at).pluck(:mood_score, :created_at)
+    render json: { moodSeries: mood_series }
+  end
+
   private
 
   def log_params
