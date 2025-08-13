@@ -45,7 +45,7 @@ export default class extends Controller {
                   label: '波の記録',
                   data: defaultMoodSeries,
                   pointRadius: 0,
-                  fill: false,
+                  fill: true,
                   tension: 0.4
                 }]
               },
