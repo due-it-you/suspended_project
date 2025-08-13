@@ -32,14 +32,18 @@ export default class extends Controller {
             const chart = document.getElementById('myChart');
             this.dateSeries = data.dateSeries;
             this.moodSeries = data.moodSeries;
+            // 初期状態では直近1ヶ月のグラフのデータを代入
+            const defaultDateSeries = this.dateSeries.slice(-30);
+            const defaultMoodSeries = this.moodSeries.slice(-30);
 
+            // 初期状態のグラフを生成, 表示
             this.chart = new Chart(chart, {
               type: 'line',
               data: {
-                labels: this.dateSeries,
+                labels: defaultDateSeries,
                 datasets: [{
                   label: '波の記録',
-                  data: this.moodSeries,
+                  data: defaultMoodSeries,
                   pointRadius: 0,
                   fill: false,
                   tension: 0.4
