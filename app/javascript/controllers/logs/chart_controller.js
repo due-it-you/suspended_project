@@ -29,7 +29,32 @@ export default class extends Controller {
             return response.json();
           })
           .then(data => {
-          })
+            const chart = document.getElementById('myChart');
+            const dateSeries = data.dateSeries;
+            const moodSeries = data.moodSeries;
+
+            new Chart(chart, {
+              type: 'line',
+              data: {
+                labels: dateSeries,
+                datasets: [{
+                  label: '波の記録',
+                  data: moodSeries,
+                  pointRadius: 0,
+                  fill: false,
+                  tension: 0.4
+                }]
+              },
+              options: {
+                scales: {
+                  y: {
+                    beginAtZero: true
+                  }
+                }
+              }
+            });
+          }
+          )
           .catch(error => {
           })
       })
