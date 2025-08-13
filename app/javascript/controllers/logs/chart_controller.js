@@ -30,16 +30,16 @@ export default class extends Controller {
           })
           .then(data => {
             const chart = document.getElementById('myChart');
-            const dateSeries = data.dateSeries;
-            const moodSeries = data.moodSeries;
+            this.dateSeries = data.dateSeries;
+            this.moodSeries = data.moodSeries;
 
-            new Chart(chart, {
+            this.chart = new Chart(chart, {
               type: 'line',
               data: {
-                labels: dateSeries,
+                labels: this.dateSeries,
                 datasets: [{
                   label: '波の記録',
-                  data: moodSeries,
+                  data: this.moodSeries,
                   pointRadius: 0,
                   fill: false,
                   tension: 0.4
@@ -61,6 +61,38 @@ export default class extends Controller {
       .catch((err) => {
         console.error("LIFF init failed", err);
       })
+  }
+
+  updateTimeRange(e) {
+    const timeRange = e.target.value;
+
+    let days;
+    switch (timeRange) {
+      case "1m":
+        // 直近30日
+        days = -30;
+        break;
+      case "6m":
+        // 直近半年
+        days = -180;
+        break;
+      case "1y":
+        // 直近1年
+        days = -365;
+        break;
+      case "all":
+        break;
+    }
+    if (timeRange == "all") {
+      // 全期間のデータに更新
+      this.chart.data.labels = this.dateSeries;
+      this.chart.data.datasets[0].data = this.moodSeries;
+    } else if (["1m", "6m", "1y"].includes(timeRange)) {
+      // 直近30日, 180日, 365日のいずれかのデータに更新
+      this.chart.data.labels = this.dateSeries.slice(days);
+      this.chart.data.datasets[0].data = this.moodSeries.slice(days);
+    }
+    this.chart.update();
   }
 
   get isDevelopmentEnvironment() {
