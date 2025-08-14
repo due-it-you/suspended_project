@@ -1,39 +1,41 @@
-<div
-  data-controller="liff"
-  class="mx-auto w-2/3 border border-gray-400 rounded-xl"
->
-  <div class="flex items-center justify-center p-12">
-    <div>
+<div class="flex items-center justify-center h-screen bg-[#EFE8E4]">
+  <div data-controller="liff">
+    <div class=" bg-white border border-gray-300 rounded-xl p-12">
       <div>
         <div>
-          <span id="response-message"></span>
-        </div>
-        <div>
-          <h2 class="font-bold">気分の波の記録</h2>
-        </div>
-        <div data-controller="logs--slider logs--submit">
-          <div class="border border-gray-400">
-            <div class="flex justify-center">
-              <span data-logs--slider-target="output"></span>
+          <div class="text-red-500 font-semibold mb-4">
+            <span id="response-message"></span>
+          </div>
+          <div class="mb-4">
+            <h2 class="font-bold">今日の気分を選んでください🍀</h2>
+          </div>
+          <div data-controller="logs--slider logs--submit">
+            <div class="border border-gray-400 mb-4">
+              <div class="flex justify-center">
+                <span data-logs--slider-target="output"></span>
+              </div>
             </div>
-          </div>
-          <div>
-            <input
-              data-action="logs--slider#updateSliderValue"
-              data-logs--submit-target="mood_score"
-              data-logs--slider-target="score"
-              type="range"
-              name="mood_score"
-              min="-10"
-              max="10"
-            />
-          </div>
-          <div>
-            <button
-              data-action="logs--submit#submitMoodScore"
-              type="button"
-              class="px-4 py-2 rounded-xl bg-green-300"
-            >記録を保存</button>
+            <div>
+              <input
+                data-action="logs--slider#updateSliderValue"
+                data-logs--submit-target="mood_score"
+                data-logs--slider-target="score"
+                type="range"
+                name="mood_score"
+                min="-10"
+                max="10"
+                class="mb-12 w-full"
+              />
+            </div>
+            <div class="flex justify-center">
+              <button
+                data-action="logs--submit#submitMoodScore"
+                type="button"
+                class="
+                  px-4 py-2 rounded-xl font-semibold text-xl text-white bg-orange-500
+                "
+              >記録を保存</button>
+            </div>
           </div>
         </div>
       </div>
