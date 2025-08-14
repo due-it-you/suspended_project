@@ -45,18 +45,24 @@ export default class extends Controller {
             const defaultDateSeries = this.dateSeries.slice(-30);
             const defaultMoodSeries = this.moodSeries.slice(-30);
 
+            // 最新の記録のみ点として表示するための配列
+            const radiusArray = new Array(defaultDateSeries.length - 1).fill(0);
+            radiusArray.push(5);
+
             // 初期状態のグラフを生成, 表示
             this.chart = new Chart(chart, {
               type: 'line',
               data: {
                 labels: defaultDateSeries,
-                datasets: [{
-                  label: '波の記録',
-                  data: defaultMoodSeries,
-                  pointRadius: 0,
-                  fill: true,
-                  tension: 0.4
-                }]
+                datasets: [
+                  {
+                    label: '波の記録',
+                    data: defaultMoodSeries,
+                    pointRadius: radiusArray,
+                    fill: true,
+                    tension: 0.4
+                  }
+                ]
               },
               options: {
                 scales: {
@@ -105,6 +111,12 @@ export default class extends Controller {
       this.chart.data.labels = this.dateSeries.slice(days);
       this.chart.data.datasets[0].data = this.moodSeries.slice(days);
     }
+
+    // 最新の点が表示されるようにpointRadiusの配列を更新
+    const radiusArray = new Array(this.chart.data.labels.length - 1).fill(0);
+    radiusArray.push(5);
+    this.chart.data.datasets[0].pointRadius = radiusArray;
+
     this.chart.update();
   }
 
