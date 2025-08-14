@@ -111,6 +111,12 @@ export default class extends Controller {
       this.chart.data.labels = this.dateSeries.slice(days);
       this.chart.data.datasets[0].data = this.moodSeries.slice(days);
     }
+
+    // 最新の点が表示されるようにpointRadiusの配列を更新
+    const radiusArray = new Array(this.chart.data.labels.length - 1).fill(0);
+    radiusArray.push(5);
+    this.chart.data.datasets[0].pointRadius = radiusArray;
+
     this.chart.update();
   }
 
