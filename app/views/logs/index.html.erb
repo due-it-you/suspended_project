@@ -3,7 +3,7 @@
   data-controller="logs--chart"
 >
   <!-- 記録が存在する場合に表示されるグラフのUI -->
-  <div id="checkLogs">
+  <div id="checkLogs" class="hidden">
     <div class="border border-gray-300 rounded-xl p-4 bg-white">
       <div class="flex justify-center mb-4">
         <select
@@ -24,7 +24,7 @@
     </div>
   </div>
   <!-- 記録が存在しない場合に表示されるUI -->
-  <div id="noDataMessage">
+  <div id="noDataMessage" class="hidden">
     <div class="border border-gray-300 rounded-xl p-8 bg-white">
       <div class="flex items-center justify-center">
         <div>
@@ -37,7 +37,7 @@
             new_log_path,
             class:
               "px-4 py-2 rounded-xl font-semibold text-xl text-white bg-orange-500
-                                                                    " %>
+                                                                                " %>
           </div>
         </div>
       </div>

@@ -32,11 +32,12 @@ export default class extends Controller {
 
             // 記録のデータがなければ「記録がない」というメッセージを表示
             if (!data.moodSeries.length) {
-              document.getElementById('checkLogs').classList.add("hidden");
+              document.getElementById('noDataMessage').classList.remove("hidden");
               return
             } else {
-              document.getElementById('noDataMessage').classList.add("hidden");
+              document.getElementById('checkLogs').classList.remove("hidden");
             }
+
             const chart = document.getElementById('myChart');
             this.dateSeries = data.dateSeries;
             this.moodSeries = data.moodSeries;
