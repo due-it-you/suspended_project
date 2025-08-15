@@ -1,0 +1,24 @@
+<div class="fixed z-50 bottom-5 w-full flex justify-center">
+  <div class="bg-white border border-gray-300 rounded-xl mx-4 w-4/5">
+    <div class="grid grid-cols-2 px-4 py-2 w-full">
+      <!-- 記録作成画面に遷移するメニュー項目 -->
+      <%= link_to new_log_path, class: "flex items-center justify-center" do %>
+        <div>
+          <i class='bx bx-heart-plus bx-lg'></i>
+          <div class="flex justify-center items-center">
+            <div class="text-xs font-semibold">記録作成</div>
+          </div>
+        </div>
+      <% end %>
+      <!-- 記録確認画面に遷移するメニュー項目 -->
+      <%= link_to logs_path, class: "flex items-center justify-center" do %>
+        <div>
+          <i class='bx bx-waveform bx-lg'></i>
+          <div class="flex justify-center items-center">
+            <div class="text-xs font-semibold">記録確認</div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
