@@ -35,15 +35,17 @@
               new_log_path,
               class:
                 "px-4 py-2 rounded-xl font-semibold text-xl text-white bg-orange-500
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    " %>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          " %>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <!-- メニュー -->
   <div class="bg-white border border-gray-300 rounded-xl mx-4">
-    <div class="grid grid-cols-4 px-4 py-2">
+    <div class="grid grid-cols-2 px-4 py-2">
+      <!-- 記録作成画面に遷移するメニュー項目 -->
       <%= link_to new_log_path, class: "flex items-center justify-center" do %>
         <div>
           <i class='bx bx-heart-plus bx-lg'></i>
@@ -52,6 +54,7 @@
           </div>
         </div>
       <% end %>
+      <!-- 記録確認画面に遷移するメニュー項目 -->
       <%= link_to logs_path, class: "flex items-center justify-center" do %>
         <div>
           <i class='bx bx-waveform bx-lg'></i>
@@ -60,13 +63,6 @@
           </div>
         </div>
       <% end %>
-      <%= link_to new_log_path, class: "flex items-center justify-center" do %>
-        <i class='bxr bx-heart-plus bx-md'></i>
-      <% end %>
-      <%= link_to new_log_path, class: "flex items-center justify-center" do %>
-        <i class='bxr bx-heart-plus bx-md'></i>
-      <% end %>
-
     </div>
   </div>
 
