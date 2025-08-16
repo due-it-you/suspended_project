@@ -39,10 +39,13 @@ class LogsController < ApplicationController
     result = JSON.parse(res.body)
     uid = result["sub"]
 
-    current_user = User.find_by(line_user_id: uid)
-    mood_series = current_user.logs.order(:created_at).pluck(:mood_score)
-    date_series = current_user.logs.order(:created_at).pluck(:created_at).map { |time| time.strftime("%m/%d") }
-    render json: { moodSeries: mood_series, dateSeries: date_series }
+    if current_user = User.find_by(line_user_id: uid)
+      mood_series = current_user.logs.order(:created_at).pluck(:mood_score)
+      date_series = current_user.logs.order(:created_at).pluck(:created_at).map { |time| time.strftime("%m/%d") }
+      render json: { moodSeries: mood_series, dateSeries: date_series, status: "ok" }
+    else
+      render json: { status: "error" }
+    end
   end
 
   private
