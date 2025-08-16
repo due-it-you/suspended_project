@@ -29,6 +29,10 @@ export default class extends Controller {
             return response.json();
           })
           .then(data => {
+            // ユーザー情報がまだ保存されていなければ役割選択画面へ遷移させて保存させる
+            if (data.status === "error") {
+              Turbo.visit('users/new');
+            }
 
             // 記録のデータがなければ「記録がない」というメッセージを表示
             if (!data.moodSeries.length) {
