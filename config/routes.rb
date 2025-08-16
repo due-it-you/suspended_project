@@ -20,5 +20,5 @@ Rails.application.routes.draw do
   get "privacy_policy" => "static_pages#privacy_policy"
   get "terms_of_service" => "static_pages#terms_of_service"
   # Defines the root path route ("/")
-  root "logs#new"
+  root "static_pages#privacy_policy"
 end
