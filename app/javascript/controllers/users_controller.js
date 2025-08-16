@@ -16,12 +16,6 @@ export default class extends Controller {
     })
       .then(() => {
         console.log("LIFF initialized");
-
-        // デバッグ
-        const idToken = liff.getIDToken();
-        document.getElementById('response').textContent = liffId;
-        document.getElementById('idToken').textContent = idToken;
-
         const csrfToken = document.querySelector("[name='csrf-token']").content;
         fetch("/users", {
           method: 'POST',
