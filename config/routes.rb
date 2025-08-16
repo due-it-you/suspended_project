@@ -1,7 +1,11 @@
 Rails.application.routes.draw do
   get "static_pages/privacy_policy"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-  resources :logs, only: %i[new create]
+  resources :logs, only: %i[index new create] do
+    collection do
+      post "chart_data"
+    end
+  end
   resources :users, only: %i[new create]
   resource :uid_sessions, only: %i[create]
 
