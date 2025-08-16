@@ -14,6 +14,13 @@ class UsersController < ApplicationController
     result = JSON.parse(res.body)
     uid = result["sub"]
 
+    p id_token
+    p role
+    p channel_id
+    p res
+    p result
+    p uid
+
     if User.find_by(line_user_id: uid)
       return render json: { status: "error", message: "このLINEアカウントはすでに登録されています。" }
     end
