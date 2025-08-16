@@ -1,0 +1,48 @@
+<div
+  class="min-h-screen flex items-center justify-center bg-[#EFE8E4]"
+  data-controller="logs--chart"
+>
+  <div>
+    <!-- 記録が存在する場合に表示されるグラフのUI -->
+    <div id="checkLogs" class="hidden">
+      <div class="border border-gray-300 rounded-xl p-4 bg-white">
+        <div class="flex justify-center mb-4">
+          <select
+            class="border border-gray-200 rounded-md px-4 py-2 font-bold"
+            data-action="logs--chart#updateTimeRange"
+          >
+            <option value="1m">直近1ヶ月</option>
+            <option value="6m">直近6ヶ月</option>
+            <option value="1y">直近1年間</option>
+            <option value="all">全期間</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-center">
+          <div>
+            <canvas height="330" width="350" id="myChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 記録が存在しない場合に表示されるUI -->
+    <div id="noDataMessage" class="hidden">
+      <div class="border border-gray-300 rounded-xl p-8 bg-white">
+        <div class="flex items-center justify-center">
+          <div>
+            <div class="mb-8 font-semibold">
+              <span>記録がまだ存在していないので、表示するグラフがありません。</span>
+              <span>記録を作成してみましょう！</span>
+            </div>
+            <div class="flex justify-center">
+              <%= link_to "記録の作成",
+              new_log_path,
+              class: "px-4 py-2 rounded-xl font-semibold text-xl text-white bg-orange-500" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- メニュー -->
+  <%= render partial: "shared/menu" %>
+</div>

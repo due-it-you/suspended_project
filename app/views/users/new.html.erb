@@ -1,5 +1,39 @@
-<div>
-  <div>
-    <span>ユーザー役割選択画面</span>
+<div class="flex items-center justify-center bg-[#EFE8E4] h-screen">
+  <div class="bg-white px-8 py-12 rounded-xl">
+    <div class="pb-4">
+      <h2 class="font-bold">あなたに当てはまるものを選択してください。</h2>
+    </div>
+    <div>
+      <span id="success"></span>
+      <span id="error"></span>
+    </div>
+    <div>
+      <div data-controller="users">
+        <div>
+          <div class="mt-4 flex justify-center">
+            <button
+              value="person_with_bipolar"
+              data-action="click->users#createUser"
+              class="
+                border border-gray-300 font-semibold text-xl text-white bg-orange-500 px-4 py-4
+                rounded-xl w-4/5
+              "
+              type="button"
+            >当事者の方</button>
+          </div>
+          <div class="mt-8 flex justify-center">
+            <button
+              value="supporter"
+              class="
+                border border-gray-300 font-semibold text-xl text-white bg-orange-500 px-4 py-4
+                rounded-xl w-4/5
+              "
+              data-action="click->users#createUser"
+              type="button"
+            >周囲の家族や支援者の方</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
