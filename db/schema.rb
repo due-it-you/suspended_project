@@ -10,13 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_08_09_072002) do
+ActiveRecord::Schema[7.2].define(version: 2025_08_18_045538) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   # Custom types defined in this database.
   # Note that some types may not work with other database engines. Be careful if changing database.
   create_enum "user_role", ["unclear", "person_with_bipolar", "supporter"]
+
+  create_table "care_relations", force: :cascade do |t|
+    t.bigint "person_with_bipolar_id", null: false
+    t.bigint "supporter_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["person_with_bipolar_id", "supporter_id"], name: "idx_on_person_with_bipolar_id_supporter_id_498487aa00", unique: true
+    t.index ["person_with_bipolar_id"], name: "index_care_relations_on_person_with_bipolar_id"
+    t.index ["supporter_id"], name: "index_care_relations_on_supporter_id"
+  end
 
   create_table "logs", force: :cascade do |t|
     t.integer "mood_score", null: false
@@ -34,5 +44,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_08_09_072002) do
     t.index ["line_user_id"], name: "index_users_on_line_user_id", unique: true
   end
 
+  add_foreign_key "care_relations", "users", column: "person_with_bipolar_id", on_delete: :cascade
+  add_foreign_key "care_relations", "users", column: "supporter_id", on_delete: :cascade
   add_foreign_key "logs", "users"
 end
