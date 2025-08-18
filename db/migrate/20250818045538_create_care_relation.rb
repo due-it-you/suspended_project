@@ -6,7 +6,7 @@ class CreateCareRelation < ActiveRecord::Migration[7.2]
 
       t.timestamps
 
-      t.index [:person_with_bipolar_id, :supporter_id], unique: true
+      t.index [ :person_with_bipolar_id, :supporter_id ], unique: true
     end
   end
 end
