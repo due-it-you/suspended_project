@@ -7,8 +7,11 @@ Rails.application.routes.draw do
     end
   end
   resources :users, only: %i[new create]
+  namespace :user do
+    resource :invitation_code, only: %i[new]
+  end
   resources :care_relations, only: %i[index]
-  resource :uid_sessions, only: %i[create]
+  resource :uid_session, only: %i[create]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
