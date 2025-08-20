@@ -7,6 +7,9 @@ Rails.application.routes.draw do
     end
   end
   resources :users, only: %i[new create]
+  namespace :user do
+    resource :invitation_code, only: %i[new]
+  end
   resources :care_relations, only: %i[index]
   resource :uid_session, only: %i[create]
 
