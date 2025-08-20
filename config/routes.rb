@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   namespace :user do
     resource :invitation_code, only: %i[new]
   end
-  resources :care_relations, only: %i[index]
+  resources :care_relations, only: %i[index new]
   resource :uid_session, only: %i[create]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
