@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     end
   end
   resources :users, only: %i[new create]
+  resources :care_relations, only: %i[index]
   resource :uid_sessions, only: %i[create]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
